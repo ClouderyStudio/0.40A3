@@ -1,0 +1,1 @@
+{"path": "world", "path_id": 5800, "type": "GameObject", "source": "resources.assets", "size": 59, "name": "World", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 8653}}, {"component": {"m_FileID": 0, "m_PathID": 14412}}, {"component": {"m_FileID": 0, "m_PathID": 15207}}], "m_Layer": 0, "m_Name": "World", "m_Tag": 0, "m_IsActive": true}}

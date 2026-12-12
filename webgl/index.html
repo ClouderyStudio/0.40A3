@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>怪物狂潮 · 网页版</title>
+<link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+<div id="unity-container" class="unity-desktop">
+  <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+  <div id="unity-loading-bar">
+    <div id="unity-logo"></div>
+    <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+    <div id="unity-progress-text">正在加载…</div>
+  </div>
+  <div id="unity-warning"></div>
+  <div id="unity-footer">
+    <div id="unity-status">Unity WebGL · 引擎不变</div>
+    <div id="unity-build-title">0.40A3 网页版</div>
+    <div id="unity-fullscreen-button" title="全屏"></div>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// 后端配置注入：网页把服务地址/区域/版本传给 Unity 适配层，地址不硬编码在 C# 里。
+// 联机架构统一 WSS：REST 走 https://，聊天室与联机走 wss://，TLS 由 Nginx 或
+// uvicorn(SSL_KEYFILE/SSL_CERTFILE) 终止。部署时把 127.0.0.1:8000 换成工作室域名。
+// 仅本机联调可临时设 allowInsecureLocalDev:true 并使用 http/ws，发布必须为 false。
+// ---------------------------------------------------------------------------
+window.BACKEND_CONFIG = {
+  baseUrl:                "https://127.0.0.1:8000",
+  wsBaseUrl:              "wss://127.0.0.1:8000",
+  region:                 "cn-east",
+  clientVersion:          "0.40A3",
+  appId:                  "",
+  channel:                "world",
+  requireSecureTransport: true,
+  allowInsecureLocalDev:  false
+};
+
+// ---------------------------------------------------------------------------
+// Unity WebGL 构建产物路径。
+// 若把本页用作 Unity 的 WebGL Template，请把下面四个值改为模板变量：
+//   loaderUrl:    "Build/{{{ LOADER_FILENAME }}}"
+//   dataUrl:      "Build/{{{ DATA_FILENAME }}}"
+//   frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}"
+//   codeUrl:      "Build/{{{ CODE_FILENAME }}}"
+// 并保留 createUnityInstance 调用；Unity 会自动替换 {{{ }}} 占位符。
+// ---------------------------------------------------------------------------
+var buildUrl = "Build";
+var config = {
+  dataUrl: buildUrl + "/0.40A3.data.unityweb",
+  frameworkUrl: buildUrl + "/0.40A3.framework.js.unityweb",
+  codeUrl: buildUrl + "/0.40A3.wasm.unityweb",
+  streamingAssetsUrl: "StreamingAssets",
+  companyName: "工作室",
+  productName: "怪物狂潮",
+  productVersion: "0.40A3"
+};
+var loaderUrl = buildUrl + "/0.40A3.loader.js";
+
+var container   = document.querySelector("#unity-container");
+var canvas      = document.querySelector("#unity-canvas");
+var loadingBar  = document.querySelector("#unity-loading-bar");
+var progressBar = document.querySelector("#unity-progress-bar-full");
+var progressTxt = document.querySelector("#unity-progress-text");
+var warning     = document.querySelector("#unity-warning");
+var statusEl    = document.querySelector("#unity-status");
+var fullscreen  = document.querySelector("#unity-fullscreen-button");
+
+if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+  container.className = "unity-mobile";
+  canvas.className = "unity-mobile";
+}
+warning.style.display = "none";
+statusEl.textContent = "正在准备构建产物…";
+
+function showWarning(msg, isFatal) {
+  warning.innerHTML = msg;
+  warning.style.display = "block";
+  if (isFatal) {
+    loadingBar.style.display = "none";
+    statusEl.textContent = "加载未成功";
+  }
+}
+
+function banner(msg, type) {
+  var div = document.createElement("div");
+  div.className = "warn-line";
+  div.innerHTML = "[" + (type || "info") + "] " + msg;
+  warning.appendChild(div);
+}
+
+// 友好降级：只有 APK 时没有 Build/*.wasm，页面给出明确指引而不是脚本崩溃。
+function checkBuild() {
+  return fetch(loaderUrl, { method: "GET" })
+    .then(function (r) { return r.ok; })
+    .catch(function () { return false; });
+}
+
+function start() {
+  var script = document.createElement("script");
+  script.src = loaderUrl;
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      progressBar.style.width = (100 * p) + "%";
+      progressTxt.textContent = "正在加载… " + Math.round(100 * p) + "%";
+    }).then(function (unityInstance) {
+      // 供 BackendWebSocket.jslib 回传事件使用
+      window.unityInstance = unityInstance;
+      loadingBar.style.display = "none";
+      fullscreen.onclick = function () { unityInstance.SetFullscreen(1); };
+      statusEl.textContent = "已连接后端 · " + window.BACKEND_CONFIG.region;
+
+      // 注入网页配置 → 启动握手（health / guest / config / regions / assets/manifest）
+      try {
+        unityInstance.SendMessage("BackendGatewayWebGL", "ConfigureFromWeb",
+                                  JSON.stringify(window.BACKEND_CONFIG));
+        unityInstance.SendMessage("BackendBootstrapWebGL", "InitializeBackend", "");
+      } catch (e) {
+        banner("适配层未挂载到场景：" + e.message, "warn");
+      }
+    }).catch(function (message) {
+      showWarning(String(message), true);
+    });
+  };
+  script.onerror = function () {
+    showWarning("无法加载 <code>" + loaderUrl + "</code>。请确认 Build 目录与文件名一致。", true);
+  };
+  document.body.appendChild(script);
+}
+
+checkBuild().then(function (ok) {
+  if (!ok) {
+    showWarning(
+      "<b>网页版构建产物尚未就绪</b><br>" +
+      "本页是 Unity WebGL 的 HTML 承载页（游戏引擎保持 Unity 不变）。<br>" +
+      "需要由 Unity Editor 从源码工程导出 <code>Build/*.wasm.unityweb</code>、" +
+      "<code>*.data.unityweb</code>、<code>*.framework.js.unityweb</code> 与 <code>*.loader.js</code> 后放置到 Build/ 目录。<br>" +
+      "当前交付资料中只有 APK 编译产物，没有 Unity 源码工程，因此无法生成可运行的 .wasm 游戏。<br>" +
+      "<span style='color:#7f8fa3'>详见交付工作台「Unity WebGL 方案」页。</span>", true);
+    return;
+  }
+  statusEl.textContent = "正在加载 Unity WebGL…";
+  start();
+});
+
+if (location.protocol !== "https:") {
+  banner("提示：网页形态应通过 HTTPS 提供以匹配 WSS 联机架构；当前为 " + location.protocol, "info");
+} else {
+  banner("联机架构 WSS：请确认 wss:// 端点使用受信任的 TLS 证书（自签证书需先在本地信任）。", "info");
+}
+</script>
+</body>
+</html>

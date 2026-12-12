@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>怪物狂潮 · 0.40A3</title>
+<!--__STYLE__-->
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <!-- ===================== 游戏 HUD ===================== -->
+  <div id="hud" class="hide">
+    <div id="topbar">
+      <div class="tb-left">
+        <div class="avatar" id="hud-avatar">普</div>
+        <div class="tb-id">
+          <div class="tb-name"><b id="hud-name">进化者</b><span id="hud-evo" class="tagx">普通人 Lv.1</span></div>
+          <div class="bars">
+            <div class="bar hp"><i id="bar-hp"></i><span id="txt-hp">100/100</span></div>
+            <div class="bar mp"><i id="bar-mp"></i><span id="txt-mp">50/50</span></div>
+            <div class="bar exp"><i id="bar-exp"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="tb-mid">
+        <div class="clock"><b id="hud-day">第 1 天</b><span id="hud-clock">00:00</span></div>
+        <div class="wave" id="hud-wave">下次怪物潮：第 3 天</div>
+      </div>
+      <div class="tb-right">
+        <span class="stat" title="科技点">🔬 <b id="hud-tech">0</b></span>
+        <span class="stat" title="进化点">✦ <b id="hud-evoPt">0</b></span>
+        <span class="stat" title="星云币">◈ <b id="hud-coin">100</b></span>
+        <span class="stat" title="负重">▣ <b id="hud-load">0</b></span>
+        <button class="icobtn" id="btn-net" title="服务器 / 接口">⚙</button>
+      </div>
+    </div>
+
+    <div id="minimap"><canvas id="mm" width="150" height="150"></canvas><div class="mm-cap">大地图</div></div>
+    <div id="bossbar" class="hide"><b id="boss-name">BOSS</b><div class="bb"><i id="boss-hp"></i></div></div>
+    <div id="notice"></div>
+
+    <div id="skillbar"></div>
+    <div id="hotbar"></div>
+    <div id="hint">左侧摇杆移动（WASD 亦可）· 右侧攻击/技能 · B 建造 · T 科技树 · I 背包 · C 属性 · E 交互/拾取 · 1-5 换武器 · 空格 异能</div>
+    <div id="joystick" class="hide"><div id="joy-base"><div id="joy-knob"></div></div></div>
+    <div id="touchbtns" class="hide">
+      <button data-act="attack">攻击</button><button data-act="skill">技能</button>
+      <button data-act="build">建造</button><button data-act="bag">背包</button>
+    </div>
+  </div>
+
+  <!-- ===================== LOGO ===================== -->
+  <section id="scr-logo" class="screen">
+    <div class="logo-wrap">
+      <div class="logo-glyph">怪<span>物</span>狂潮</div>
+      <div class="logo-sub">MONSTER TIDE · 0.40A3</div>
+      <div class="logo-line"></div>
+      <div class="logo-note">笑着活下去！</div>
+      <button class="bigbtn" id="logo-skip">点 击 进 入</button>
+    </div>
+  </section>
+
+  <!-- ===================== TITLE ===================== -->
+  <section id="scr-title" class="screen hide">
+    <div class="title-bg"></div>
+    <div class="title-wrap">
+      <div class="title-main">怪物狂潮<small>MONSTER TIDE</small></div>
+      <div class="title-ver">0.40A3</div>
+      <div class="title-menu">
+        <button class="bigbtn" id="t-new">新 的 开 始</button>
+        <button class="bigbtn ghost" id="t-load">载 入</button>
+        <button class="bigbtn ghost" id="t-net">联 机 选 项</button>
+        <button class="bigbtn ghost" id="t-doc">资 源 / 接 口</button>
+      </div>
+      <div class="title-foot">笑着活下去！</div>
+    </div>
+  </section>
+
+  <!-- ===================== 登录 / 创建角色 ===================== -->
+  <section id="scr-login" class="screen hide">
+    <div class="panel login-panel">
+      <h2>创建角色</h2>
+      <div class="field"><label>角色名称</label><input id="in-name" maxlength="12" value="进化者" placeholder="玩家名称"></div>
+      <div class="field"><label>进化方向</label><div id="evo-pick" class="chips"></div></div>
+      <div class="field"><label>世界名称</label><input id="in-world" maxlength="16" value="测试场景" placeholder="世界名称"></div>
+      <div class="login-note">游戏目前主要的玩法是<b>生存与建造</b>：搜索地图上的资源，建造防御基地来抵抗<b>怪物潮</b>。</div>
+      <div class="rowbtns"><button class="bigbtn" id="l-start">进 入</button><button class="bigbtn ghost" id="l-back">返 回</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 通用面板 ===================== -->
+  <div id="panel-mask" class="hide" ></div>
+  <div id="panel" class="hide">
+    <div class="p-head"><b id="p-title">面板</b><button class="p-close" id="p-close">×</button></div>
+    <div class="p-tabs" id="p-tabs"></div>
+    <div class="p-body" id="p-body"></div>
+  </div>
+
+  <div id="toast-box"></div>
+  <div id="dialog" class="hide"><div class="dlg"><h3 id="dlg-title">提示</h3><div id="dlg-body"></div><div class="rowbtns" id="dlg-btns"></div></div></div>
+  <div id="float-layer"></div>
+</div>
+
+/*__DATA__*/
+/*__ASSETS__*/
+/*__NET__*/
+/*__ENGINE__*/
+/*__MAIN__*/
+</body>
+</html>

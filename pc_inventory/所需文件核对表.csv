@@ -1,0 +1,15 @@
+﻿所需文件/能力,具体项,重要性,电脑版是否存在,电脑版对应物,结论
+Unity 源码工程根目录,Assets/,必需,无,—,无法用 Editor 打开项目
+场景源文件,Assets/Scenes/*.unity（LOGO / Title / 登录 / 测试场景）,必需,无,globalgamemanagers、level0~level3（已编译序列化场景）,可解析场景内容，但不可在 Editor 中编辑
+C# 脚本源码,Assets/**/*.cs（Assembly-CSharp 等）,必需,无,GameAssembly.dll + 明文 global-metadata.dat,可读符号/签名，但不能重新编译
+工程设置,ProjectSettings/*.asset,必需,无,globalgamemanagers 内 PlayerSettings / BuildSettings / TagManager,可读配置值，不可导入 Editor
+构建场景列表,ProjectSettings/EditorBuildSettings.asset,必需,无,BuildSettings.scenes（4 个场景，已核实）,内容已知
+包依赖,Packages/manifest.json,必需,无,元数据中的 48 个程序集映像,可推断依赖
+解决方案/工程文件,*.sln、*.csproj,可选,无,—,不影响
+美术源文件,*.png / *.psd / *.fbx 等原始素材,推荐,无,resources.assets(.resS)、sharedassets*.assets(.resS),可导出成品纹理，非源文件
+Prefab / 动画控制器源文件,Assets/**/*.prefab、*.controller、*.anim,推荐,无,"31,191 个序列化对象（含 2,370 Sprite、487 AnimationClip、249 AnimatorController）",可解析结构与引用
+明文 IL2CPP 元数据,global-metadata.dat,高价值,有,"il2cpp_data/Metadata/global-metadata.dat（4,668,452 字节，v24 明文）",补齐手机版加密缺口
+IL2CPP 二进制,GameAssembly.dll (Windows x64),高价值,有,"GameAssembly.dll（16,544,256 字节，PE32+，145,050 条字符串）",可配合 Il2CppDumper 得方法签名/RVA
+完整资源包,resources.assets + sharedassets*.assets,高价值,有,10 个序列化资源文件 + 4 个 level,可导出美术清单与替换基线
+Unity 引擎版本,m_Version,高价值,有,BuildSettings.m_Version = 2019.4.18f1c1,与手机版一致
+WebGL Build Support,Unity Hub 模块（非文件）,必需,无,—,需自行安装，非交付物

@@ -1,0 +1,1 @@
+{"path": "ui预制/路标管理器", "path_id": 6096, "type": "GameObject", "source": "resources.assets", "size": 67, "name": "路标管理器", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 12208}}, {"component": {"m_FileID": 0, "m_PathID": 14886}}, {"component": {"m_FileID": 0, "m_PathID": 12868}}], "m_Layer": 5, "m_Name": "路标管理器", "m_Tag": 0, "m_IsActive": true}}

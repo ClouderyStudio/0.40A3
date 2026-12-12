@@ -1,0 +1,47 @@
+﻿相对路径,字节,类别,扩展名
+GameAssembly.dll,16544256,可执行/引擎,.dll
+UnityCrashHandler64.exe,1094784,可执行/引擎,.exe
+UnityPlayer.dll,25979008,可执行/引擎,.dll
+怪物狂潮.exe,650752,可执行/引擎,.exe
+怪物狂潮_Data/Resources/unity default resources,3837020,其他,
+怪物狂潮_Data/Resources/unity_builtin_extra,317360,其他,
+怪物狂潮_Data/app.info,31,配置,.info
+怪物狂潮_Data/boot.config,62,配置,.config
+怪物狂潮_Data/globalgamemanagers,875988,场景/全局设置,
+怪物狂潮_Data/globalgamemanagers.assets,772308,Unity 序列化资源,.assets
+怪物狂潮_Data/globalgamemanagers.assets.resS,2899456,场景/全局设置,.ress
+怪物狂潮_Data/il2cpp_data/Metadata/global-metadata.dat,4668452,IL2CPP 元数据,.dat
+怪物狂潮_Data/il2cpp_data/Resources/mscorlib.dll-resources.dat,337563,IL2CPP 运行时配置,.dat
+怪物狂潮_Data/il2cpp_data/etc/mono/2.0/Browsers/Compat.browser,1605,IL2CPP 运行时配置,.browser
+怪物狂潮_Data/il2cpp_data/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx,60575,IL2CPP 运行时配置,.aspx
+怪物狂潮_Data/il2cpp_data/etc/mono/2.0/machine.config,29116,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/2.0/settings.map,2622,IL2CPP 运行时配置,.map
+怪物狂潮_Data/il2cpp_data/etc/mono/2.0/web.config,11686,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/4.0/Browsers/Compat.browser,1605,IL2CPP 运行时配置,.browser
+怪物狂潮_Data/il2cpp_data/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx,60575,IL2CPP 运行时配置,.aspx
+怪物狂潮_Data/il2cpp_data/etc/mono/4.0/machine.config,33648,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/4.0/settings.map,2622,IL2CPP 运行时配置,.map
+怪物狂潮_Data/il2cpp_data/etc/mono/4.0/web.config,18848,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/4.5/Browsers/Compat.browser,1605,IL2CPP 运行时配置,.browser
+怪物狂潮_Data/il2cpp_data/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx,60575,IL2CPP 运行时配置,.aspx
+怪物狂潮_Data/il2cpp_data/etc/mono/4.5/machine.config,34106,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/4.5/settings.map,2622,IL2CPP 运行时配置,.map
+怪物狂潮_Data/il2cpp_data/etc/mono/4.5/web.config,18857,IL2CPP 运行时配置,.config
+怪物狂潮_Data/il2cpp_data/etc/mono/browscap.ini,311984,IL2CPP 运行时配置,.ini
+怪物狂潮_Data/il2cpp_data/etc/mono/config,3276,IL2CPP 运行时配置,
+怪物狂潮_Data/il2cpp_data/etc/mono/mconfig/config.xml,25817,IL2CPP 运行时配置,.xml
+怪物狂潮_Data/level0,8700,场景/全局设置,
+怪物狂潮_Data/level1,27496,场景/全局设置,
+怪物狂潮_Data/level2,167740,场景/全局设置,
+怪物狂潮_Data/level3,1649156,场景/全局设置,
+怪物狂潮_Data/resources.assets,12695816,Unity 序列化资源,.assets
+怪物狂潮_Data/resources.assets.resS,140723896,其他,.ress
+怪物狂潮_Data/resources.resource,4865920,Unity 序列化资源,.resource
+怪物狂潮_Data/sharedassets0.assets,25584,Unity 序列化资源,.assets
+怪物狂潮_Data/sharedassets0.assets.resS,604260,其他,.ress
+怪物狂潮_Data/sharedassets1.assets,90808,Unity 序列化资源,.assets
+怪物狂潮_Data/sharedassets1.assets.resS,153498800,其他,.ress
+怪物狂潮_Data/sharedassets2.assets,97676,Unity 序列化资源,.assets
+怪物狂潮_Data/sharedassets2.assets.resS,7010304,其他,.ress
+怪物狂潮_Data/sharedassets3.assets,214820,Unity 序列化资源,.assets
+怪物狂潮_Data/sharedassets3.assets.resS,4598716,其他,.ress

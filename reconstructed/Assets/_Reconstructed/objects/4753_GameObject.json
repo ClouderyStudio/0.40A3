@@ -1,0 +1,1 @@
+{"path": "photon/photonunitynetworking/demos/puncockpit/prefabs/tab toggle", "path_id": 4753, "type": "GameObject", "source": "resources.assets", "size": 51, "name": "Tab Toggle", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 11901}}, {"component": {"m_FileID": 0, "m_PathID": 12887}}], "m_Layer": 5, "m_Name": "Tab Toggle", "m_Tag": 0, "m_IsActive": true}}

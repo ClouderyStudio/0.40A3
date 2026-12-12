@@ -1,0 +1,63 @@
+{
+ "tags": [
+  "建造限制",
+  "NPC",
+  "Bullet"
+ ],
+ "layers": [
+  "Default",
+  "TransparentFX",
+  "Ignore Raycast",
+  "",
+  "Water",
+  "UI",
+  "",
+  "",
+  "Player",
+  "Map",
+  "建造限制",
+  "Weapon",
+  "Bridge",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "m_SortingLayers": [
+  {
+   "name": "Default",
+   "uniqueID": 0
+  },
+  {
+   "name": "Ground",
+   "uniqueID": 3910578505
+  },
+  {
+   "name": "Map",
+   "uniqueID": 2287747067
+  },
+  {
+   "name": "SE",
+   "uniqueID": 3524091659
+  },
+  {
+   "name": "光",
+   "uniqueID": 3681331767
+  }
+ ]
+}

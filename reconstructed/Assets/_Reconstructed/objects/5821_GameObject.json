@@ -1,0 +1,1 @@
+{"path": "异能/炎爆弹", "path_id": 5821, "type": "GameObject", "source": "resources.assets", "size": 63, "name": "炎爆弹", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 8677}}, {"component": {"m_FileID": 0, "m_PathID": 14281}}, {"component": {"m_FileID": 0, "m_PathID": 14080}}], "m_Layer": 0, "m_Name": "炎爆弹", "m_Tag": 0, "m_IsActive": true}}

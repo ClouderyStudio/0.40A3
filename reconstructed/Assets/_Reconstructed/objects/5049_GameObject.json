@@ -1,0 +1,1 @@
+{"path": "管理器/怪物潮管理器", "path_id": 5049, "type": "GameObject", "source": "resources.assets", "size": 71, "name": "怪物潮管理器", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 8022}}, {"component": {"m_FileID": 0, "m_PathID": 13310}}, {"component": {"m_FileID": 0, "m_PathID": 13890}}], "m_Layer": 0, "m_Name": "怪物潮管理器", "m_Tag": 0, "m_IsActive": false}}

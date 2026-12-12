@@ -1,0 +1,1 @@
+{"path": "photon/photonunitynetworking/demos/demoasteroids/models/materials/flyerasteroid1", "path_id": 8, "type": "TimeManager", "source": "globalgamemanagers", "size": 16, "name": "", "typetree": {"Fixed Timestep": 0.019999999552965164, "Maximum Allowed Timestep": 0.10000000149011612, "m_TimeScale": 1.0, "Maximum Particle Timestep": 0.029999999329447746}}

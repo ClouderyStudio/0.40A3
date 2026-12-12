@@ -1,0 +1,1 @@
+{"path": "异能/吸血泵", "path_id": 6173, "type": "GameObject", "source": "resources.assets", "size": 63, "name": "吸血泵", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 7969}}, {"component": {"m_FileID": 0, "m_PathID": 15135}}, {"component": {"m_FileID": 0, "m_PathID": 15424}}], "m_Layer": 0, "m_Name": "吸血泵", "m_Tag": 0, "m_IsActive": true}}

@@ -1,0 +1,1 @@
+{"path": "地形/熔岩", "path_id": 5277, "type": "GameObject", "source": "resources.assets", "size": 47, "name": "熔岩", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 9084}}, {"component": {"m_FileID": 0, "m_PathID": 10945}}], "m_Layer": 0, "m_Name": "熔岩", "m_Tag": 0, "m_IsActive": true}}

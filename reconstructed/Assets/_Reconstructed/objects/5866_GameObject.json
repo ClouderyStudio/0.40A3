@@ -1,0 +1,1 @@
+{"path": "地形/岩石", "path_id": 5866, "type": "GameObject", "source": "resources.assets", "size": 47, "name": "岩石", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 8415}}, {"component": {"m_FileID": 0, "m_PathID": 10844}}], "m_Layer": 0, "m_Name": "岩石", "m_Tag": 0, "m_IsActive": true}}

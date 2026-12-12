@@ -1,0 +1,17 @@
+﻿类别,资源层,具体项,数量,位置,说明
+沿用,资源实体,Assets/Resources 全部文件,294,reconstructed/Assets/Resources/,原样保留
+沿用,贴图,网格/绿格.png、网格/红格.png,2,game_src/assets.js (base64),建造光标可建/不可建
+沿用,贴图,blueprint / itembase / skilldata 图标,3,game_src/assets.js (base64),蓝图/物品/异能图标
+沿用,音效名,AudioClip 名称（FSB 未解码）,82,game_src/data.js audio[],名称沿用，音色自研合成
+沿用,代码符号,主程序集类型 / 方法名,434 / 1824,symbols/ + data.js classes/methods,作为玩法重写依据
+沿用,场景列表,LOGO / Title / 登录 / 测试场景,4,data.js scenes[],对应 HTML 四屏
+沿用,UI 文案,原版中文字符串,1049,data.js texts[],界面文案沿用
+沿用,物品/武器/建筑/怪物名,原版字面量与类名,103,data.js 各数据表,名称沿用
+自研补齐,玩法逻辑,IL2CPP AOT 机器码不可逆 → 全部重写,1,game_src/engine.js + main.js,怪物潮/建造/战斗/存档/UI
+自研补齐,数值体系,伤害/血量/成本/掉落/波次,89,data.js 各数据表（atk/hp/cost/spd）,平衡可调
+自研补齐,美术精灵,Sprite 2370 个未导出 → 程序化像素绘制,1,game_src/engine.js draw*(),玩家/怪物/BOSS/建筑/地形/掉落/粒子
+自研补齐,音效解码,82 个 FSB 不可解码 → WebAudio 合成,82,game_src/engine.js Sfx,按名称类别映射波形与包络
+自研补齐,场景内容,4 个 .unity 场景 → HTML 四屏,4,game_src/shell.html + main.js,LOGO/Title/登录/主玩法
+自研补齐,存档,Saveing/WorldSave → localStorage,1,game_src/main.js Save,自动保存 + 手动存档
+自研补齐,服务端接口,REST + WSS 客户端 + 离线降级,15,game_src/net.js,对齐 backend /v1 端点，配置即接入
+自研补齐,成品,全部资源合并为单文件 HTML,1,怪物狂潮.html,点开即玩，零外部依赖

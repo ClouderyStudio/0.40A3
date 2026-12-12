@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0.40A3 网页化改造 · 交付工作台</title>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">GW<span>KC</span></div>
+      <div class="brand-txt"><b>0.40A3 网页化改造</b><small>Unity WebGL · 交付工作台</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <span class="dot ok"></span> 授权已确认
+      <div class="side-foot-sub">引擎不变：Unity 2019.4.18f1c1</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>交付工作台</span> / <b id="crumb">总览</b></div>
+      <div class="top-actions">
+        <span class="badge" id="engine-badge">Unity 基线保留 · 单文件移植版</span>
+        <button class="btn ghost" id="btn-print">打印 / 导出 PDF</button>
+      </div>
+    </header>
+    <div class="content" id="view"></div>
+    <footer class="foot">0.40A3 网页化改造交付 · 数据来自 inventory/ 静态解析基线 · 生成于 2026-12-12</footer>
+  </main>
+</div>
+<script src="site/data.js"></script>
+<script src="site/pc_data.js"></script>
+<script src="site/rebuild_data.js"></script>
+<script src="site/play_data.js"></script>
+<script src="site/app.js"></script>
+</body>
+</html>

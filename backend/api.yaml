@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: 0.40A3 Backend Gateway
+  version: 1.0.0
+  description: 聊天室 / 联机 / 服务器资源下发接口契约（S2 接口预留阶段）
+servers:
+  - url: https://{host}
+    description: 生产环境，HTTPS REST + WSS 联机（通过 BackendConfig 注入）
+    variables:
+      host:
+        default: api.example.com
+  - url: https://127.0.0.1:8000
+    description: 本地联调（自签证书，SSL_KEYFILE / SSL_CERTFILE 启动）
+paths:
+  /v1/health:
+    get:
+      summary: 健康检查
+      responses:
+        '200': { description: OK }
+  /v1/auth/guest:
+    post:
+      summary: 匿名登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deviceId: { type: string }
+                nickname: { type: string }
+      responses:
+        '200':
+          description: token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      token: { type: string }
+                      userId: { type: string }
+                      expiresIn: { type: integer }
+  /v1/config:
+    get:
+      summary: 客户端配置（区域、频道、资源清单地址、最低版本、功能开关）
+      responses:
+        '200': { description: 配置对象 }
+  /v1/regions:
+    get:
+      summary: 区域/服务器发现（多区域、多云区选择）
+      responses:
+        '200':
+          description: 区域列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    name: { type: string }
+                    host: { type: string }
+                    wsUrl: { type: string }
+                    capacity: { type: integer }
+                    load: { type: number }
+  /v1/rooms:
+    get:
+      summary: 房间列表
+      parameters:
+        - { name: region, in: query, schema: { type: string } }
+        - { name: private, in: query, schema: { type: boolean } }
+      responses:
+        '200': { description: 房间列表 }
+    post:
+      summary: 创建房间
+      security: [ { bearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                region: { type: string }
+                maxPlayers: { type: integer, default: 8 }
+                isPrivate: { type: boolean, default: false }
+                password: { type: string }
+                worldSeed: { type: integer }
+                saveId: { type: string }
+      responses:
+        '200': { description: 房间对象 }
+  /v1/rooms/{rid}:
+    get:
+      summary: 房间详情
+      parameters:
+        - { name: rid, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 房间对象 }
+        '404': { description: ROOM_NOT_FOUND }
+  /v1/rooms/{rid}/join:
+    post:
+      summary: 加入房间
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - { name: rid, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 加入结果，含 wsUrl 与 }
+        '409': { description: ROOM_FULL }
+  /v1/rooms/{rid}/leave:
+    delete:
+      summary: 离开房间（房主自动转移）
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - { name: rid, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: OK }
+  /v1/matchmaking/random:
+    post:
+      summary: 快速匹配
+      security: [ { bearerAuth: [] } ]
+      responses:
+        '200': { description: 匹配结果 }
+  /v1/assets/manifest:
+    get:
+      summary: 版本化资源清单（用 pathId 对齐 inventory/美术资源清单.csv）
+      parameters:
+        - { name: clientVersion, in: query, schema: { type: string, default: "0.40A3" } }
+        - { name: region, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: 清单
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  manifestVersion: { type: string }
+                  clientVersion: { type: string }
+                  fallback: { type: string, enum: [bundled] }
+                  entries:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        pathId: { type: integer }
+                        type: { type: string }
+                        originalName: { type: string }
+                        url: { type: string }
+                        sha256: { type: string }
+                        size: { type: integer }
+                        width: { type: integer }
+                        height: { type: integer }
+                        format: { type: string }
+                        scope: { type: string }
+                        optional: { type: boolean }
+  /v1/assets/{id}:
+    get:
+      summary: 资源内容（支持 ETag / Range）
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 二进制资源 }
+        '404': { description: ASSET_NOT_FOUND }
+  /v1/assets/report:
+    post:
+      summary: 客户端资源应用结果上报
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                assetId: { type: string }
+                success: { type: boolean }
+                sha256: { type: string }
+                elapsedMs: { type: integer }
+      responses:
+        '200': { description: 回执 }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      properties:
+        ok: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+x-websocket:
+  _transport:
+    scheme: wss
+    base: wss://{host}/v1/ws
+    tls: TLS 1.2+，由 Nginx/负载均衡或 uvicorn SSL 终止；wss:// 与 https:// 同源同端口
+    note: 联机架构统一 WSS；不接受 ws:// 明文连接（仅本地调试可显式关闭）
+  /v1/ws/chat:
+    description: 聊天室。握手参数 token、channel。消息类型 subscribe/unsubscribe/message/history/ping；推送 welcome/message/history/presence/ack/error/pong。
+  /v1/ws/room:
+    description: 联机同步。握手参数 token、room。消息类型 state/event/snapshot/ping；推送 welcome/join/leave/host/pong/error。服务端仅转发，不做权威判定。

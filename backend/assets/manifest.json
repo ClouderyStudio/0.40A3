@@ -1,0 +1,6 @@
+{
+  "manifestVersion": "2026.12.12-1",
+  "clientVersion": "0.40A3",
+  "_comment": "示例清单：把自有美术文件放入 backend/assets/，按 pathId 对齐 inventory/美术资源清单.csv。未列出的资源一律使用包内原资源（fallback=bundled）。",
+  "entries": []
+}

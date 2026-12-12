@@ -1,0 +1,1 @@
+{"path": "异能/治疗术", "path_id": 6561, "type": "GameObject", "source": "resources.assets", "size": 63, "name": "治疗术", "typetree": {"m_Component": [{"component": {"m_FileID": 0, "m_PathID": 8335}}, {"component": {"m_FileID": 0, "m_PathID": 15631}}, {"component": {"m_FileID": 0, "m_PathID": 14432}}], "m_Layer": 0, "m_Name": "治疗术", "m_Tag": 0, "m_IsActive": true}}
